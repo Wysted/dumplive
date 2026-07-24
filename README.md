@@ -26,14 +26,14 @@ huecos que dejaron las otras.
 
 ## Diseño
 
-- **Genérico, a propósito.** `--pid` y `--process` son ambos explícitos y
-  obligatorios — sin auto-detección, sin asumir cuál proceso es "el
-  correcto". El chequeo de correctitud es una estadística a nivel de página
-  más un puñado de offsets de prueba elegidos automáticamente (el entry
-  point del PE, la primera y última página no vacía), nunca una tabla fija
-  de direcciones virtuales conocidas de una build particular. Una tabla de
-  VAs hardcodeada no tiene sentido — o directamente engaña — en cualquier
-  binario que no sea exactamente el que se usó para grabarla.
+- **Destino explícito, sin adivinar.** `--pid` y `--process` son ambos
+  obligatorios — la herramienta nunca asume cuál proceso es "el correcto".
+- **Chequeo de correctitud independiente de la build.** En vez de una tabla
+  fija de direcciones virtuales conocidas, el chequeo es una estadística a
+  nivel de página más un puñado de offsets de prueba elegidos
+  automáticamente (el entry point del PE, la primera y última página no
+  vacía). Las direcciones virtuales cambian entre builds, así que una tabla
+  fija dejaría de tener sentido en silencio apenas cambia el binario destino.
 - **Cero dependencias.** Solo `ctypes` + la biblioteca estándar. Copiá este
   único archivo a cualquier lado y correlo; no importa nada más.
 - **Solo lectura, garantizado por el sistema operativo.** El proceso se abre

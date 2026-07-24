@@ -19,13 +19,11 @@ That is what --merge is for: several runs at different points in a program's
 life accumulate more code into the same dump, each one filling gaps the
 others left behind.
 
-This is a deliberately GENERIC tool. It takes --pid and --process explicitly
-(no auto-detection, no assumption about which process is "the right one"),
-and its correctness check is a page-level statistic plus a handful of
-automatically chosen probe offsets -- never a fixed table of known-good
-virtual addresses for one particular build. A hardcoded VA table would be
-meaningless, or actively misleading, for any binary other than the exact one
-it was recorded from.
+--pid and --process are both required explicitly: the tool never assumes
+which process is "the right one." Its correctness check is a page-level
+statistic plus a handful of automatically chosen probe offsets, since virtual
+addresses shift between builds and a fixed table would silently stop meaning
+anything the moment the target binary changes.
 
 USAGE
 -----
@@ -803,7 +801,7 @@ def _last_nonzero_page_offset(buf) -> "int | None":
 
 
 # ============================================================================
-# Runtime-consistency probe (generic replacement for a build-specific VA table)
+# Runtime-consistency probe
 # ============================================================================
 
 

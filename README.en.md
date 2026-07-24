@@ -23,13 +23,13 @@ code into the same dump, each filling gaps the others left behind.
 
 ## Design
 
-- **Generic, on purpose.** `--pid` and `--process` are both explicit and
-  required — no auto-detection, no assumption about which process is "the
-  right one." The correctness check is a page-level statistic plus a handful
-  of automatically chosen probe offsets (the PE entry point, the first and
-  last non-empty page), never a fixed table of known-good virtual addresses
-  for one particular build. A hardcoded VA table is meaningless — or actively
-  misleading — for any binary other than the exact one it was recorded from.
+- **Explicit target, no guessing.** `--pid` and `--process` are both
+  required — the tool never assumes which process is "the right one."
+- **Build-independent correctness check.** Instead of a fixed table of known
+  virtual addresses, the check is a page-level statistic plus a handful of
+  probe offsets chosen automatically (the PE entry point, the first and last
+  non-empty page). Virtual addresses shift between builds, so a fixed table
+  would silently stop meaning anything the moment the target binary changes.
 - **Zero dependencies.** `ctypes` + the standard library only. Copy this one
   file anywhere and run it; it does not import anything else.
 - **Read-only, enforced by the OS.** The target is opened with
